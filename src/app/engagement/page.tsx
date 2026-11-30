@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ManifestoScroll } from "@/components/ManifestoScroll";
+import { FaqSection } from "@/components/FaqSection";
 import { OddSpectrum } from "@/components/OddSpectrum";
 import { PageHero, Section, SectionHeader } from "@/components/ui";
-import { odds } from "@/lib/site";
+import { faqs, odds } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Notre engagement",
@@ -57,6 +58,17 @@ export default function EngagementPage() {
           </p>
         </div>
       </Section>
+
+      <FaqSection
+        index="03"
+        eyebrow="Questions fréquentes"
+        title={
+          <>
+            Ce qu’on nous <em>demande</em> souvent.
+          </>
+        }
+        items={faqs}
+      />
     </>
   );
 }

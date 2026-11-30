@@ -95,7 +95,8 @@
   --color-accent-border: var(--accent-border);
   --color-on-accent: var(--on-accent);
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  /* Police système pour le texte courant : rien à télécharger (SF Pro, Segoe UI, Roboto selon l'appareil) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-serif), "Times New Roman", serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);

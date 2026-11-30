@@ -1,7 +1,6 @@
 import Link from "@/components/Link";
 import { Arrow, Button, TextLink } from "@/components/Button";
 import { ClimateScenario } from "@/components/ClimateScenario";
-import { FaqSection } from "@/components/FaqSection";
 import { Spotlight } from "@/components/motion";
 import { OddTeaser } from "@/components/OddTeaser";
 import { Recognitions } from "@/components/Recognitions";
@@ -9,7 +8,7 @@ import { AldatooLogo, Deep4ClimateLogo } from "@/components/Logo";
 import { SplitWords } from "@/components/SplitWords";
 import { TraceLedger, type Guarantee } from "@/components/TraceLedger";
 import { Check, Container, Eyebrow, HeroBackdrop, Panel, Section, SectionHeader } from "@/components/ui";
-import { ambassadorPrice, faqs, partners } from "@/lib/site";
+import { ambassadorPrice, partners } from "@/lib/site";
 
 const trust: Guarantee[] = [
   { title: "Souverain", text: "Données et hébergement en France, dans un centre de données écologique.", log: ["Hébergement", "France · centre de données bas-carbone"] },
@@ -210,18 +209,6 @@ export default function HomePage() {
           <TextLink href="/articles">Lire le journal du Lab</TextLink>
         </p>
       </Section>
-
-
-      <FaqSection
-        index="05"
-        eyebrow="Questions fréquentes"
-        title={
-          <>
-            Ce qu’on nous <em>demande</em> souvent.
-          </>
-        }
-        items={faqs}
-      />
     </>
   );
 }
