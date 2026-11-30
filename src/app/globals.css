@@ -1,0 +1,802 @@
+@import "tailwindcss";
+
+/* Le thème se pilote comme dans aldatoo : classe .dark ou .light sur <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Système de couleurs, aligné sur les modales aldatoo
+   (legal-modal, company-legal-information-dialog, force-password-change-dialog)
+
+   Trois règles pour garder l'ensemble uniforme :
+   1. un seul fond continu (le « champ »), jamais de bandes de couleur ;
+   2. une seule matière pour les blocs : le verre des modales (.glass / .glass-soft) ;
+   3. un seul accent par thème : émeraude en clair, menthe en sombre.
+   ========================================================================== */
+:root,
+.light {
+  /* Champ : même lavis que le fond de l'app aldatoo */
+  --field-a: #eff6ff; /* blue-50 */
+  --field-b: #f8fafc; /* slate-50 */
+  --field-c: #ecfdf5; /* emerald-50 */
+  --field-glow: rgb(59 130 246 / 0.1);
+
+  /* Texte : échelle ardoise */
+  --ink: #0f172a; /* slate-900, titres */
+  --text: #334155; /* slate-700, texte courant */
+  --muted: #64748b; /* slate-500, texte secondaire */
+  --line: rgb(226 232 240 / 0.9); /* slate-200 */
+
+  /* Verre */
+  --glass: rgb(255 255 255 / 0.9);
+  --glass-soft: rgb(255 255 255 / 0.6);
+  --glass-border: rgb(226 232 240 / 0.8);
+  --glass-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.1) 40%, transparent);
+  --glass-shadow: 0 25px 80px -30px rgb(15 23 42 / 0.28);
+  --glass-shadow-soft: 0 10px 30px -18px rgb(15 23 42 / 0.18);
+
+  /* Accent émeraude */
+  --accent: #059669; /* emerald-600 : barres, puces, filets actifs */
+  --accent-strong: #047857; /* emerald-700 : texte accentué */
+  --accent-soft: #ecfdf5; /* emerald-50 : fond de pastille */
+  --accent-border: #a7f3d0; /* emerald-200 */
+  --accent-from: #059669;
+  --accent-to: #047857;
+  --on-accent: #ffffff;
+
+  /* Halos intérieurs des modales */
+  --halo-green: rgb(34 197 94 / 0.16);
+  --halo-blue: rgb(59 130 246 / 0.14);
+
+  color-scheme: light;
+}
+
+.dark {
+  --field-a: #152d4d;
+  --field-b: #152d4d;
+  --field-c: #111827; /* gray-900 */
+  --field-glow: rgb(115 248 147 / 0.1);
+
+  --ink: #ffffff;
+  --text: #e2e8f0; /* slate-200 */
+  --muted: #94a3b8; /* slate-400 */
+  --line: rgb(255 255 255 / 0.15);
+
+  --glass: rgb(15 23 42 / 0.7); /* slate-900/70 */
+  --glass-soft: rgb(255 255 255 / 0.04);
+  --glass-border: rgb(255 255 255 / 0.15);
+  --glass-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.1), transparent 40%, rgb(0 0 0 / 0.3));
+  --glass-shadow: 0 25px 80px -20px rgb(0 0 0 / 0.5);
+  --glass-shadow-soft: 0 10px 30px -18px rgb(0 0 0 / 0.5);
+
+  --accent: #73f893; /* menthe aldatoo (main) */
+  --accent-strong: #73f893;
+  --accent-soft: rgb(16 185 129 / 0.15);
+  --accent-border: rgb(16 185 129 / 0.3);
+  --accent-from: #73f893;
+  --accent-to: #34d399; /* emerald-400 */
+  --on-accent: #0f172a;
+
+  --halo-green: rgb(34 197 94 / 0.16);
+  --halo-blue: rgb(59 130 246 / 0.14);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), "Times New Roman", serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  /* Garde-fou : un décor ne doit jamais créer de défilement horizontal (clip préserve position: sticky) */
+  overflow-x: clip;
+  color: var(--text);
+  background: var(--field-b);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+/* Le champ : fixé derrière toute la page (pseudo-élément plutôt que background-attachment, plus léger sur mobile) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 20%, var(--field-glow), transparent 50%),
+    linear-gradient(135deg, var(--field-a) 0%, var(--field-b) 50%, var(--field-c) 100%);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Dans la couche « base » : un champ qui gère son propre focus (focus:outline-none + bordure d'accent) peut l'annuler */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ==========================================================================
+   Utilitaires maison (Tailwind v4 @utility : compatibles avec les variantes hover:, lg:, dark:…)
+   ========================================================================== */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  text-wrap: balance;
+  & em {
+    font-style: italic;
+  }
+}
+
+@utility lead {
+  text-wrap: pretty;
+}
+
+/* Dégradé d'accent, avec un reflet qui le traverse une fois */
+@utility accent-gradient {
+  --sheen: #a7f3d0;
+  background-image: linear-gradient(
+    100deg,
+    var(--accent-strong) 0%,
+    var(--accent) 40%,
+    var(--sheen) 50%,
+    var(--accent) 60%,
+    var(--accent-strong) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em; /* l'italique déborde légèrement à droite */
+  @variant dark {
+    --sheen: #e6fff0;
+  }
+}
+
+/* Carte légère : la bordure et l'ombre du verre, sans les halos */
+@utility glass-soft {
+  @apply relative border border-glass-border bg-[var(--glass-soft)] shadow-[var(--glass-shadow-soft)] backdrop-blur-md;
+}
+
+/* Pastille d'icône, comme dans les modales */
+@utility badge-accent {
+  @apply inline-flex items-center justify-center rounded-full border border-accent-border bg-accent-soft text-accent-strong;
+}
+
+/* Bouton principal : dégradé d'accent */
+@utility btn-accent {
+  color: var(--on-accent);
+  background-image: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+  box-shadow: 0 10px 30px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+/* Trame d'analyste, discrète, réservée aux héros */
+@utility grid-lines {
+  --grid: color-mix(in oklab, var(--ink) 5%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 10%, transparent 70%);
+}
+
+/* Part érodée de l'EBITDA : hachures d'accent */
+@utility erode {
+  background-color: var(--accent-soft);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 55%, transparent) 0 2px,
+    transparent 2px 8px
+  );
+}
+
+/* Rature ligne par ligne (état final par défaut ; animée plus bas si les animations sont permises) */
+@utility strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Anneau des étages du Lab : seule son opacité est animée (compositeur, pas de repeinte) */
+@utility node-ring {
+  @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-0;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 48px -6px var(--accent);
+}
+
+/* Classes de composant : dans @layer components pour que les utilitaires Tailwind gardent la priorité */
+@layer components {
+/* ==========================================================================
+   Typographie
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Matières : le verre des modales aldatoo
+   ========================================================================== */
+
+/* Panneau principal : verre + halos vert et bleu + reflet */
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.glass::before {
+  background:
+    radial-gradient(circle at 15% 20%, var(--halo-green), transparent 40%),
+    radial-gradient(circle at 85% 0%, var(--halo-blue), transparent 35%);
+}
+.glass::after {
+  background: var(--glass-sheen);
+}
+/* Variante : halos inversés, pour distinguer deux panneaux voisins sans changer de matière */
+.glass.glass-flip::before {
+  background:
+    radial-gradient(circle at 85% 20%, var(--halo-green), transparent 40%),
+    radial-gradient(circle at 15% 0%, var(--halo-blue), transparent 35%);
+}
+
+/* Carte légère : même bordure, sans halos */
+/* Chaîne du Lab : conduits en pointillés (statiques par défaut, animés plus bas) */
+.flow-line {
+  background-image: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+  background-size: 10px 2px;
+  opacity: 0.7;
+}
+.flow-line-v {
+  background-image: linear-gradient(180deg, var(--accent) 50%, transparent 50%);
+  background-size: 2px 10px;
+  opacity: 0.7;
+}
+.flow-path {
+  stroke-dasharray: 5 5;
+  opacity: 0.7;
+}
+.flow-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 16px 2px var(--accent);
+  opacity: 0;
+}
+
+/* Points SVG : ils grossissent depuis leur propre centre */
+svg .pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Pass Ambassadeur : inclinaison pilotée par --rx / --ry, reflet par --px / --py */
+.pass {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease-out-expo);
+  box-shadow:
+    0 40px 80px -30px rgb(8 21 40 / 0.65),
+    0 0 0 1px rgb(255 255 255 / 0.12) inset,
+    0 30px 90px -40px rgb(115 248 147 / 0.45);
+}
+.pass-sheen {
+  background:
+    radial-gradient(circle at var(--px, 30%) var(--py, 20%), rgb(255 255 255 / 0.22), transparent 45%),
+    conic-gradient(
+      from 200deg at var(--px, 30%) var(--py, 20%),
+      rgb(115 248 147 / 0.12),
+      rgb(96 165 250 / 0.12),
+      rgb(192 132 252 / 0.1),
+      rgb(115 248 147 / 0.12)
+    );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Filigrane du pied de page : le logo sert de masque, un dégradé l'efface vers le bas */
+.footer-watermark {
+  opacity: 0.07;
+  -webkit-mask-image: url(/brand/slowfintech-wordmark-xl.png), linear-gradient(to bottom, #000 30%, transparent 100%);
+  mask-image: url(/brand/slowfintech-wordmark-xl.png), linear-gradient(to bottom, #000 30%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.dark .footer-watermark {
+  opacity: 0.09;
+}
+
+/* Spectre miniature : survoler un ODD de la légende allume sa lame et estompe les autres */
+.odd-teaser:has([data-legend]:hover) [data-odd] {
+  opacity: 0.35;
+}
+.odd-teaser:has([data-legend="8"]:hover) [data-odd="8"],
+.odd-teaser:has([data-legend="10"]:hover) [data-odd="10"],
+.odd-teaser:has([data-legend="12"]:hover) [data-odd="12"],
+.odd-teaser:has([data-legend="13"]:hover) [data-odd="13"] {
+  opacity: 1;
+  filter: brightness(1.15);
+}
+
+/* Halos qui dérivent dans le héros : mêmes teintes que les modales */
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.aurora::before {
+  background: radial-gradient(closest-side, var(--halo-blue), transparent);
+  top: -30vmax;
+  right: -15vmax;
+}
+.aurora::after {
+  background: radial-gradient(closest-side, var(--halo-green), transparent);
+  bottom: -35vmax;
+  left: -20vmax;
+}
+
+/* Halo qui suit le curseur (variables --x / --y posées par <Spotlight>) */
+.spotlight > .spotlight-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%);
+  z-index: -1; /* sous le contenu, entre les halos et le reflet du verre */
+}
+.spotlight:hover > .spotlight-glow {
+  opacity: 1;
+}
+
+/* Filet qui se trace de gauche à droite à l'entrée dans l'écran */
+.rule {
+  position: relative;
+}
+.rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+/* Lien souligné qui se retire au survol */
+.link-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 400ms var(--ease-out-expo);
+  padding-bottom: 3px;
+}
+.group:hover .link-draw,
+.link-draw:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+/* Mots du titre : chaque mot monte depuis un masque */
+.word {
+  display: inline-block;
+}
+.word > span {
+  display: inline-block;
+}
+
+}
+
+/* ==========================================================================
+   Animations (toutes désactivées si l'utilisateur limite les animations)
+   ========================================================================== */
+/* Pas d'opacité 0 ni de masque : le titre est l'élément LCP, il doit être peint dès la première image */
+@keyframes word-up {
+  from {
+    transform: translateY(0.25em);
+    filter: blur(10px);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+@keyframes drift-a {
+  to {
+    transform: translate(-8vmax, 6vmax) scale(1.1);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(10vmax, -5vmax) scale(0.95);
+  }
+}
+/* Glissement seul, sans opacité : le texte reste pleinement lisible (et conforme en contraste) pendant l'animation */
+@keyframes reveal {
+  from {
+    transform: translateY(32px);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Anime la propriété `scale` (et non transform) pour primer sur les utilitaires scale-x de Tailwind v4 */
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes flow-x {
+  to {
+    background-position: 10px 0;
+  }
+}
+@keyframes flow-y {
+  to {
+    background-position: 0 10px;
+  }
+}
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+@keyframes strike-in {
+  from {
+    background-size: 0% 1px;
+  }
+}
+@keyframes arrow-in {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+@keyframes pass-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+/* Encrage par la couleur (gris lisible → couleur finale du mot) : contraste toujours conforme */
+/* La liste est doublée : défiler de la moitié de sa largeur boucle sans à-coup */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes ink-in {
+  from {
+    color: var(--muted);
+  }
+}
+@keyframes grow-in {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes packet {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  15% {
+    left: 100%;
+    opacity: 1;
+  }
+  17%,
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes node-pulse {
+  0%,
+  25%,
+  100% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word > span {
+    animation: word-up 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(var(--i, 0) * 40ms + var(--d, 0ms));
+  }
+  .fade-up {
+    animation: fade-up 1s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .accent-gradient {
+    animation: sheen 2.4s var(--ease-out-expo) 0.9s both;
+  }
+  /* Ligne d'accent du héros : elle apparaît, puis le reflet la traverse */
+  .blur-in.accent-gradient {
+    animation:
+      word-up 0.9s var(--ease-out-expo) var(--d, 0ms) both,
+      sheen 2.4s var(--ease-out-expo) calc(var(--d, 0ms) + 300ms) both;
+  }
+  .aurora::before {
+    animation: drift-a 22s ease-in-out infinite alternate;
+  }
+  .aurora::after {
+    animation: drift-b 28s ease-in-out infinite alternate;
+  }
+
+  /* Spectre des ODD : les lames montent une à une depuis la ligne de base.
+     Cachées seulement si elles étaient sous la ligne de flottaison au chargement (data-state="waiting"). */
+  .odd-spectrum .spectrum-bar {
+    transform-origin: bottom;
+    transition: scale 1.1s var(--ease-out-expo) calc(var(--i, 0) * 45ms);
+  }
+  .odd-spectrum[data-state="waiting"] .spectrum-bar {
+    scale: 1 0;
+  }
+  .odd-spectrum[data-state="waiting"] button > :not(.spectrum-bar) {
+    opacity: 0;
+  }
+
+  /* Blocs déclenchés par <InView> : barres qui se tracent, segments qui s'allument */
+  .in-view .grow-x {
+    transition: scale 1.3s var(--ease-out-expo) var(--d, 0ms);
+  }
+  .in-view[data-state="waiting"] .grow-x {
+    scale: 0 1;
+  }
+  .in-view .pop {
+    transition:
+      opacity 0.6s var(--ease-out-expo) calc(var(--d, 0ms) + 300ms),
+      scale 0.6s var(--ease-out-expo) calc(var(--d, 0ms) + 300ms);
+  }
+  .in-view[data-state="waiting"] .pop {
+    opacity: 0;
+    scale: 1 0.3;
+  }
+
+  /* Chaîne du Lab : un paquet traverse les étages toutes les 3 s.
+     Créneaux de 0,6 s : l'étage k s'illumine à (k-1) × 0,6 s, le paquet k part 0,15 s plus tard
+     et arrive sur l'étage suivant au début du créneau suivant. */
+  /* Décors en boucle : en pause tant que leur bloc <Loops> n'est pas à l'écran */
+  .loops:not([data-playing="true"]) :is(.flow-line, .flow-line-v, .flow-path, .flow-dot, .node-ring) {
+    animation-play-state: paused;
+  }
+  .flow-line {
+    animation: flow-x 0.8s linear infinite;
+  }
+  .flow-line-v {
+    animation: flow-y 0.8s linear infinite;
+  }
+  .flow-path {
+    animation: flow-dash 0.8s linear infinite;
+  }
+  .flow-dot {
+    animation: packet 3s var(--ease-out-expo) infinite;
+    animation-delay: calc((var(--k, 1) - 1) * 0.6s + 0.15s);
+  }
+  .node-pulse > .node-ring {
+    animation: node-pulse 3s ease-out infinite;
+    animation-delay: calc((var(--k, 1) - 1) * 0.6s);
+  }
+
+  /* Bandeau presse : défilement continu, en pause au survol */
+  .press-track {
+    animation: marquee 40s linear infinite;
+  }
+  .press-marquee:hover .press-track {
+    animation-play-state: paused;
+  }
+
+  /* Spectre miniature des ODD : les lames montent depuis la ligne de base */
+  .in-view .grow-y {
+    transform-origin: bottom;
+    transition: scale 1.2s var(--ease-out-expo) var(--d, 0ms);
+  }
+  .in-view[data-state="waiting"] .grow-y {
+    scale: 1 0;
+  }
+
+  /* Planches du Lab : balayage, radar qui éclot, points qui apparaissent */
+  .in-view .wipe {
+    transform-box: fill-box;
+    transform-origin: left;
+    transition: scale 1.8s var(--ease-out-expo) var(--d, 0ms);
+  }
+  .in-view[data-state="waiting"] .wipe {
+    scale: 0 1;
+  }
+  .in-view .bloom {
+    transition:
+      scale 1.2s var(--ease-out-expo) var(--d, 0ms),
+      opacity 0.8s var(--ease-out-expo) var(--d, 0ms);
+  }
+  .in-view[data-state="waiting"] .bloom {
+    scale: 0;
+    opacity: 0;
+  }
+
+  /* « Pour qui » : l'ancienne pratique se barre, la flèche se trace */
+  .strike {
+    animation: strike-in 0.7s var(--ease-out-expo) var(--d, 0ms) both;
+  }
+  .draw-arrow {
+    animation: arrow-in 0.6s var(--ease-out-expo) var(--d, 0ms) both;
+  }
+
+  /* Pass Ambassadeur : lévitation lente au repos */
+  .pass-float {
+    animation: pass-float 7s ease-in-out infinite;
+  }
+
+  /* Écrans aldatoo : les barres se remplissent à chaque changement d'étape */
+  .grow-bar {
+    transform-origin: left;
+    animation: grow-in 1s var(--ease-out-expo) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Barre de progression du cadran Deep4Climate (durée posée en ligne) */
+  .dial-progress {
+    animation: draw linear both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .rule::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+    }
+    /* Manifeste : chaque mot s'encre en traversant le milieu de l'écran */
+    .ink-word {
+      animation: ink-in linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 42%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-progress {
+    display: none;
+  }
+}
+
+/* Bascule de thème : le nouveau thème s'ouvre en cercle depuis le bouton */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ==========================================================================
+   Contrôles
+   ========================================================================== */
+input[type="range"].range {
+  appearance: none;
+  height: 2px;
+  background: var(--line);
+  border-radius: 999px;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 4px solid var(--field-b);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out-expo);
+}
+input[type="range"].range:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 4px solid var(--field-b);
+  box-shadow: 0 0 0 1px var(--accent);
+  cursor: pointer;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
