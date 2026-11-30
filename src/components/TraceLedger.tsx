@@ -157,7 +157,7 @@ function Stamp() {
       <text className="fill-accent font-sans text-[11px] font-semibold uppercase" letterSpacing="3.2">
         <textPath href="#stamp-circle">Conforme · Tracé · Souverain ·</textPath>
       </text>
-      <text x="70" y="66" textAnchor="middle" className="fill-accent font-display text-[26px] italic">
+      <text x="70" y="66" textAnchor="middle" className="fill-accent font-display text-[26px] font-semibold">
         Slow
       </text>
       <text x="70" y="88" textAnchor="middle" className="fill-accent font-sans text-[10px] font-semibold uppercase" letterSpacing="2">

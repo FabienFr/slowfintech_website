@@ -42,7 +42,7 @@ export function Footer() {
                 Pays Basque · <LocalTime /> · réponse sous 48&nbsp;h ouvrées
               </span>
             </p>
-            <h2 className="display mt-6 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h2 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl">
               Innover <em className="accent-gradient">avec sens.</em>
             </h2>
             <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">

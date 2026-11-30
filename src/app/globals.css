@@ -96,8 +96,8 @@
   --color-on-accent: var(--on-accent);
 
   /* Police système pour le texte courant : rien à télécharger (SF Pro, Segoe UI, Roboto selon l'appareil) */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-serif), "Times New Roman", serif;
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -149,12 +149,13 @@ body::before {
    ========================================================================== */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
   text-wrap: balance;
   & em {
-    font-style: italic;
+    font-style: normal;
+    color: var(--accent-strong);
   }
 }
 

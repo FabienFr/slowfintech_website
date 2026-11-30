@@ -23,7 +23,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <Container className="grid gap-16 py-20 lg:grid-cols-12 lg:py-28">
         <div className="lg:col-span-5">
           <Eyebrow>Contact</Eyebrow>
-          <h1 className="display mt-6 text-6xl text-ink sm:text-7xl">
+          <h1 className="display mt-6 text-5xl text-ink sm:text-6xl">
             Parlons de vos <em>décisions.</em>
           </h1>
           <p className="mt-8 max-w-md text-[17px] leading-relaxed text-muted">

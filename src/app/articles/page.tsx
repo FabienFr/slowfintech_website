@@ -22,7 +22,7 @@ export default function ArticlesPage() {
               <div className="fade-up">
                 <Eyebrow>Actualités · {articles.length} articles</Eyebrow>
               </div>
-              <h1 className="display mt-6 text-[3.4rem] text-ink sm:text-8xl lg:text-[7.5rem]">
+              <h1 className="display mt-6 text-[2.8rem] text-ink sm:text-7xl lg:text-[6rem]">
                 <SplitWords text="Le journal" delay={80} />{" "}
                 <em className="blur-in accent-gradient inline-block [--d:300ms]">
                   du Lab.

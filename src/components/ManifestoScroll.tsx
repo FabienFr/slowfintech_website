@@ -12,7 +12,7 @@ export function ManifestoScroll({ values }: { values: Value[] }) {
     <div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
         <Eyebrow index="02">Notre manifeste</Eyebrow>
-        <h2 className="display mt-6 text-5xl text-ink sm:text-6xl">
+        <h2 className="display mt-6 text-4xl text-ink sm:text-5xl">
           <em>Sustainability</em> as a Service.
         </h2>
         <ol className="mt-12 hidden space-y-1 lg:block">
@@ -46,8 +46,10 @@ export function ManifestoScroll({ values }: { values: Value[] }) {
             className="scroll-mt-32 py-14 first:pt-0 lg:py-20"
           >
             <span className="font-mono text-[12px] tabular-nums text-muted">{String(i + 1).padStart(2, "0")} / {String(values.length).padStart(2, "0")}</span>
-            <p className="display mt-6 text-4xl leading-[1.15] text-ink sm:text-5xl lg:text-[3.4rem]">
-              <Words text={`${v.title}.`} className="italic text-accent-strong" />{" "}
+            <h3 className="display mt-6 text-4xl text-accent-strong sm:text-5xl lg:text-[3.4rem]">
+              <Words text={`${v.title}.`} />
+            </h3>
+            <p className="mt-6 text-2xl leading-[1.35] tracking-tight text-ink sm:text-3xl lg:text-[2.1rem]">
               <Words text={v.text} />
             </p>
           </article>

@@ -21,7 +21,7 @@ export function FaqSection({
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <Eyebrow index={index}>{eyebrow}</Eyebrow>
-          <h2 className="display mt-6 text-5xl text-ink sm:text-6xl">{title}</h2>
+          <h2 className="display mt-6 text-4xl text-ink sm:text-5xl">{title}</h2>
 
           <div className="glass mt-12 hidden rounded-3xl p-7 lg:block">
             <p className="text-[11px] uppercase tracking-[0.2em] text-muted">Une autre question ?</p>

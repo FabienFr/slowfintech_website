@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Politique de confidentialité" };
 export default function PrivacyPage() {
   return (
     <article className="mx-auto max-w-3xl space-y-5 px-5 py-20 text-[17px] leading-relaxed text-muted sm:px-8 lg:py-28">
-      <h1 className="display mb-10 text-6xl text-ink">Politique de confidentialité</h1>
+      <h1 className="display mb-10 text-5xl text-ink">Politique de confidentialité</h1>
       <p>
         Les formulaires de contact et de newsletter collectent les informations que vous saisissez afin de répondre à votre demande ou de vous adresser les actualités Slowfintech, si vous y avez consenti.
       </p>

@@ -29,7 +29,7 @@ export default function HomePage() {
             <div className="fade-up">
               <Eyebrow>Finance climat · RSE · Intelligence artificielle</Eyebrow>
             </div>
-            <h1 className="display mt-8 text-[3.2rem] sm:text-7xl lg:text-[6rem]">
+            <h1 className="display mt-8 text-[2.6rem] sm:text-6xl lg:text-[4.75rem]">
               <SplitWords text="Le climat est une donnée financière." delay={100} />
               <em className="blur-in accent-gradient block [--d:450ms]">
                 Décidez en conséquence.
@@ -161,7 +161,7 @@ export default function HomePage() {
             <span aria-hidden="true" className="display mt-8 block h-14 text-[7rem] leading-none text-accent">
               “
             </span>
-            <blockquote className="display text-4xl leading-[1.1] text-ink sm:text-5xl lg:text-[3.6rem]">
+            <blockquote className="display text-3xl leading-[1.12] text-ink sm:text-4xl lg:text-5xl">
               Seul, notre impact est invisible. <em className="accent-gradient">Ensemble, il devient puissant.</em>
             </blockquote>
             <figcaption className="mt-auto flex items-center gap-4 pt-10">
@@ -243,7 +243,7 @@ function ProductCard({
         <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" aria-hidden="true" />
       </div>
       <h3 className="mt-14 text-5xl font-semibold tracking-tight text-ink sm:text-6xl">{name}</h3>
-      <p className="display mt-3 text-3xl italic text-muted">{tagline}</p>
+      <p className="display mt-3 text-3xl font-normal tracking-tight text-muted">{tagline}</p>
       <p className="mt-8 max-w-md text-[17px] leading-relaxed text-text">{text}</p>
       <ul className="mt-8 space-y-3 text-[15px] text-text">
         {features.map((f) => (

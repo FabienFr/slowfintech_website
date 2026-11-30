@@ -30,7 +30,7 @@ export function PillarFigures({ pillars }: { pillars: Pillar[] }) {
           <figure key={p.n} className="group border-b border-line py-10 last:border-b-0 lg:border-b-0 lg:px-8 lg:first:pl-0 lg:last:pr-0">
             <figcaption className="flex items-baseline justify-between">
               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted">Fig. {p.n}</span>
-              <span className="display text-2xl italic text-accent-strong">{p.n}</span>
+              <span className="display text-2xl text-accent-strong">{p.n}</span>
             </figcaption>
             <div className="mt-6 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">{figures[i]}</div>
             <h3 className="mt-8 text-2xl font-medium tracking-tight text-ink">{p.title}</h3>

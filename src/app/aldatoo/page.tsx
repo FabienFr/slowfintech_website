@@ -42,7 +42,7 @@ export default function AldatooPage() {
         }
       >
         <Panel className="p-7 sm:p-8">
-          <p className="display text-3xl italic text-ink">Transparency by Design</p>
+          <p className="display text-3xl font-normal tracking-tight text-muted">Transparency by Design</p>
           <p className="mt-4 text-[15px] leading-relaxed text-muted">
             La preuve du conseil fait partie du produit, au même titre que l’analyse.
           </p>

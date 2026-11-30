@@ -47,7 +47,7 @@ export function DeepTracks({ tracks }: { tracks: Track[] }) {
               Deep<span className="text-accent-strong">4</span>
               {t.name.replace("Deep4", "")}
             </h3>
-            <p className="display mt-5 text-2xl italic leading-snug text-ink/80">« {questions[i]} »</p>
+            <p className="display mt-5 text-2xl font-normal leading-snug tracking-tight text-ink/80">« {questions[i]} »</p>
 
             <figure className="mt-8 rounded-2xl border border-line bg-[var(--glass-soft)] p-5 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1">
               {figures[i]}

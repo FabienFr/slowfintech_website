@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
             </span>
             <span className="text-muted">{readingTime(article)} min de lecture</span>
           </p>
-          <h1 className="display fade-up mt-6 text-5xl text-ink sm:text-7xl [--d:100ms]">
+          <h1 className="display fade-up mt-6 text-4xl text-ink sm:text-6xl [--d:100ms]">
             {article.title}
           </h1>
         </header>

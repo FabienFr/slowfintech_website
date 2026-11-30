@@ -173,7 +173,7 @@ export default function PricingPage() {
         <div className="grid gap-16 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <Eyebrow index="02">Plus qu’un tarif</Eyebrow>
-            <h2 className="display mt-6 text-5xl text-ink sm:text-6xl">
+            <h2 className="display mt-6 text-4xl text-ink sm:text-5xl">
               Ce que gagnent <em>nos ambassadeurs.</em>
             </h2>
             <ol className="mt-12">
@@ -198,7 +198,7 @@ export default function PricingPage() {
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow index="03">Inclus dans chaque offre</Eyebrow>
-            <h2 className="display mt-6 text-5xl text-ink sm:text-6xl">
+            <h2 className="display mt-6 text-4xl text-ink sm:text-5xl">
               Tout en un, <em>sans module caché.</em>
             </h2>
             <div className="mt-14 space-y-12">

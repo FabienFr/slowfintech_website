@@ -89,7 +89,7 @@ function StageCard({ stage, index }: { stage: Stage; index: number }) {
   return (
     <article className="node node-pulse glass relative w-full rounded-3xl p-6 transition-opacity duration-[400ms] ease-out-expo group-has-[.node:hover]/pipeline:not-hover:opacity-45" style={step(index + 1)}>
       <span aria-hidden="true" className="node-ring" />
-      <span className="display text-3xl italic text-accent-strong">{stage.n}</span>
+      <span className="display text-3xl text-accent-strong">{stage.n}</span>
       <h3 className="mt-4 text-xl font-medium leading-snug tracking-tight text-ink">{stage.title}</h3>
       <p className="mt-2 text-[14px] leading-relaxed text-muted">{stage.text}</p>
     </article>

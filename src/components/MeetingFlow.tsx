@@ -77,7 +77,7 @@ export function MeetingFlow({ steps }: { steps: Step[] }) {
                   <span className="text-[13px] tabular-nums text-accent-strong">{s.n}</span>
                   <span className="font-mono text-[12px] tabular-nums text-muted">→ {String(minutes[i]).padStart(2, "0")}:00</span>
                 </span>
-                <span className="display mt-4 block text-5xl text-ink sm:text-6xl">{s.title}</span>
+                <span className="display mt-4 block text-4xl text-ink sm:text-5xl">{s.title}</span>
                 <span className="mt-4 block max-w-md text-[16px] leading-relaxed text-text">{s.text}</span>
               </button>
             </li>

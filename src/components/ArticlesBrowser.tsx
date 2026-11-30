@@ -45,7 +45,7 @@ export function ArticlesBrowser({ items, categories }: { items: Item[]; categori
             <ArticleCover slug={featured.slug} category={featured.category} className="aspect-[16/10] lg:col-span-7" />
             <div className="lg:col-span-5">
               <Meta item={featured} label="À la une" />
-              <h2 className="display mt-5 text-5xl text-ink transition-colors duration-300 group-hover:text-accent-strong sm:text-6xl">
+              <h2 className="display mt-5 text-4xl text-ink transition-colors duration-300 group-hover:text-accent-strong sm:text-5xl">
                 {featured.title}
               </h2>
               <p className="mt-6 text-[17px] leading-relaxed text-text">{featured.excerpt}</p>

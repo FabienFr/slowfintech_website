@@ -71,7 +71,7 @@ export function SectionHeader({
     <div className="reveal grid gap-8 lg:grid-cols-12 lg:items-end">
       <div className="lg:col-span-8">
         <Eyebrow index={index}>{eyebrow}</Eyebrow>
-        <h2 className="display mt-6 text-[2.6rem] text-ink sm:text-6xl lg:text-[4.25rem]">{title}</h2>
+        <h2 className="display mt-6 text-[2.1rem] text-ink sm:text-5xl lg:text-[3.5rem]">{title}</h2>
       </div>
       {lead || aside ? (
         <div className="lg:col-span-4">
@@ -123,7 +123,7 @@ export function PageHero({
           <div className="fade-up">
             <Eyebrow>{eyebrow}</Eyebrow>
           </div>
-          <h1 className="display mt-7 text-[3rem] sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="display mt-7 text-[2.5rem] sm:text-6xl lg:text-[4.5rem]">
             <SplitWords text={title} delay={100} />
             {accent ? (
               <>
