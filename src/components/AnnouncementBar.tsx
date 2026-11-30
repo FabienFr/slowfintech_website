@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { ambassadorPrice, ambassadorSeats } from "@/lib/site";
 import { Arrow } from "./Button";

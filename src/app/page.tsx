@@ -1,17 +1,14 @@
-import Link from "next/link";
-import { ClimateBoard } from "@/components/ClimateBoard";
+import Link from "@/components/Link";
 import { Arrow, Button, TextLink } from "@/components/Button";
 import { ClimateScenario } from "@/components/ClimateScenario";
 import { FaqSection } from "@/components/FaqSection";
-import { CountUp, Loops, Spotlight } from "@/components/motion";
-import { LabPipeline } from "@/components/LabPipeline";
+import { Spotlight } from "@/components/motion";
 import { OddTeaser } from "@/components/OddTeaser";
 import { Recognitions } from "@/components/Recognitions";
 import { AldatooLogo, Deep4ClimateLogo } from "@/components/Logo";
 import { SplitWords } from "@/components/SplitWords";
 import { TraceLedger, type Guarantee } from "@/components/TraceLedger";
 import { Check, Container, Eyebrow, HeroBackdrop, Panel, Section, SectionHeader } from "@/components/ui";
-import { articles } from "@/lib/articles";
 import { ambassadorPrice, faqs, partners } from "@/lib/site";
 
 const trust: Guarantee[] = [
@@ -21,11 +18,6 @@ const trust: Guarantee[] = [
   { title: "Devoir de conseil", text: "Pensé pour les obligations des métiers réglementés du conseil.", log: ["Devoir de conseil", "Recommandation tracée · PDF archivé"] },
 ];
 
-const pillars = [
-  { n: "I", title: "IA prédictive", text: "Anticiper l’exposition d’un actif aux risques climatiques tout en lisant sa performance extra-financière." },
-  { n: "II", title: "Scoring multidimensionnel", text: "Mesurer la criticité face aux aléas, rattachée aux Objectifs de développement durable." },
-  { n: "III", title: "Décision augmentée", text: "Des tableaux de bord qui réunissent climat, RSE et recommandations traçables." },
-];
 
 
 export default function HomePage() {
@@ -85,25 +77,10 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <Section divider={false}>
-        <SectionHeader
-          index="01"
-          eyebrow="Le constat"
-          title={
-            <>
-              Le risque climatique est <em>déjà</em> dans vos comptes.
-            </>
-          }
-          lead="Les études publiées en 2025 convergent : le dérèglement pèse sur les marges, le chiffre d’affaires et l’assurabilité des actifs. Ceux qui l’anticipent restent finançables."
-        />
-        <div className="mt-20">
-          <ClimateBoard />
-        </div>
-      </Section>
 
       <Section id="solutions">
         <SectionHeader
-          index="02"
+          index="01"
           eyebrow="Nos solutions"
           title={
             <>
@@ -152,48 +129,10 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <Section>
-        <div className="reveal grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <Eyebrow index="03">Le Lab</Eyebrow>
-            <h2 className="display mt-6 text-[2.6rem] text-ink sm:text-6xl lg:text-[4.25rem]">
-              Une R&amp;D qui pèse <em className="accent-gradient">35&nbsp;%</em> de notre budget.
-            </h2>
-            <p className="lead mt-8 max-w-xl text-[17px] leading-relaxed text-muted">
-              Nos modèles sont développés en interne, entraînés sur des données climatiques et financières réelles, et chaque indicateur est
-              rattaché aux Objectifs de développement durable.
-            </p>
-          </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <dl className="grid grid-cols-3 gap-6">
-              {[
-                ["35 %", "du budget en R&D"],
-                ["100 %", "développé en interne"],
-                ["17", "ODD comme référentiel"],
-              ].map(([v, l]) => (
-                <div key={l} className="rule pt-4">
-                  <dt className="display text-4xl tabular-nums text-ink">
-                    <CountUp value={v} />
-                  </dt>
-                  <dd className="mt-2 text-[13px] leading-snug text-muted">{l}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8">
-              <TextLink href="/lab">Visiter le Lab</TextLink>
-            </div>
-          </div>
-        </div>
-        <div className="reveal mt-20">
-          <Loops>
-            <LabPipeline stages={pillars} />
-          </Loops>
-        </div>
-      </Section>
 
       <Section>
         <SectionHeader
-          index="04"
+          index="02"
           eyebrow="Confiance"
           title={
             <>
@@ -219,7 +158,7 @@ export default function HomePage() {
       <Section>
         <Panel className="reveal grid gap-14 p-8 sm:p-14 lg:grid-cols-12 lg:gap-10">
           <figure className="flex flex-col lg:col-span-7">
-            <Eyebrow index="05">Notre engagement</Eyebrow>
+            <Eyebrow index="03">Notre engagement</Eyebrow>
             <span aria-hidden="true" className="display mt-8 block h-14 text-[7rem] leading-none text-accent">
               “
             </span>
@@ -251,7 +190,7 @@ export default function HomePage() {
 
       <Section>
         <SectionHeader
-          index="06"
+          index="04"
           eyebrow="Reconnaissances"
           title={
             <>
@@ -263,23 +202,18 @@ export default function HomePage() {
         <div className="reveal mt-16">
           <Recognitions />
         </div>
+        {/* Remplace l'ancienne section « À lire » : un lien suffit, l'accueil reste léger */}
+        <p className="mt-14 flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-line pt-8">
+          <span className="display text-3xl text-ink">
+            Nos analyses, <em>nos actualités.</em>
+          </span>
+          <TextLink href="/articles">Lire le journal du Lab</TextLink>
+        </p>
       </Section>
 
-      <Section>
-        <SectionHeader index="07" eyebrow="Actualités" title="À lire" aside={<TextLink href="/articles">Toutes les actualités</TextLink>} />
-        <div className="mt-16 grid gap-10 md:grid-cols-3">
-          {articles.slice(0, 3).map((a) => (
-            <Link key={a.slug} href={`/articles/${a.slug}`} className="reveal rule group block pt-6">
-              <p className="text-[12px] uppercase tracking-[0.2em] text-accent-strong">{a.category}</p>
-              <h3 className="display mt-4 text-3xl text-ink transition-colors duration-300 group-hover:text-accent-strong">{a.title}</h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">{a.excerpt}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
 
       <FaqSection
-        index="08"
+        index="05"
         eyebrow="Questions fréquentes"
         title={
           <>

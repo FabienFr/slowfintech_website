@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LabPipeline } from "@/components/LabPipeline";
 import { ModelTraining } from "@/components/ModelTraining";
 import { PillarFigures } from "@/components/PillarFigures";
 import { TeamWeave } from "@/components/TeamWeave";
@@ -14,6 +15,13 @@ const pillars = [
   { n: "I", title: "IA prédictive", text: "Nos modèles anticipent l’exposition d’un actif aux risques climatiques tout en évaluant sa performance extra-financière. Une lecture croisée inédite." },
   { n: "II", title: "Scoring multidimensionnel", text: "Au-delà des notes RSE classiques : la criticité d’un actif face aux aléas climatiques, corrélée à son alignement avec les ODD." },
   { n: "III", title: "Décision augmentée", text: "Des tableaux de bord qui synthétisent données climatiques, indicateurs RSE et recommandations, pour des arbitrages rapides et traçables." },
+];
+
+// Version courte des piliers, pour les cartes de la chaîne de traitement
+const pipelineStages = [
+  { n: "I", title: "IA prédictive", text: "Anticiper l’exposition d’un actif aux risques climatiques tout en lisant sa performance extra-financière." },
+  { n: "II", title: "Scoring multidimensionnel", text: "Mesurer la criticité face aux aléas, rattachée aux Objectifs de développement durable." },
+  { n: "III", title: "Décision augmentée", text: "Des tableaux de bord qui réunissent climat, RSE et recommandations traçables." },
 ];
 
 const cycle = [
@@ -68,9 +76,28 @@ export default function LabPage() {
         <ModelTraining />
       </PageHero>
 
+      {/* Chaîne de traitement : des données à la décision tracée (déplacée depuis l'accueil) */}
       <Section>
         <SectionHeader
           index="01"
+          eyebrow="Process"
+          title={
+            <>
+              De la donnée à la <em>décision</em>
+            </>
+          }
+          lead="Chaque recommandation suit le même chemin : les données sont croisées, notées, puis restituées."
+        />
+        <div className="reveal mt-16">
+          <Loops>
+            <LabPipeline stages={pipelineStages} />
+          </Loops>
+        </div>
+      </Section>
+
+      <Section>
+        <SectionHeader
+          index="02"
           eyebrow="Notre approche"
           title={
             <>
@@ -87,7 +114,7 @@ export default function LabPage() {
       <Section>
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <SectionHeader index="02" eyebrow="Méthode" title="Du concept au terrain." />
+            <SectionHeader index="03" eyebrow="Méthode" title="Du concept au terrain." />
             <ol className="mt-14">
               {cycle.map((c) => (
                 <li key={c.n} className="reveal rule grid grid-cols-[3rem_1fr] gap-4 py-8">
@@ -117,7 +144,7 @@ export default function LabPage() {
 
       <Section>
         <SectionHeader
-          index="03"
+          index="04"
           eyebrow="L’équipe"
           title={
             <>
