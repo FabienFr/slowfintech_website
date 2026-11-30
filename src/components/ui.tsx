@@ -157,11 +157,7 @@ export function PageHero({
 
 export function Check({ className = "" }: { className?: string }) {
   return (
-    <span className={`badge-accent mt-0.5 h-5 w-5 shrink-0 ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 16 16" className="h-3 w-3">
-        <path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
+    <span className={`badge-accent check-mark mt-0.5 h-5 w-5 shrink-0 ${className}`} aria-hidden="true" />
   );
 }
 

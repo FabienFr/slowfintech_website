@@ -20,15 +20,14 @@ export function OddTeaser() {
           const n = k + 1;
           const odd = byNumber.get(n);
           return (
-            <div key={n} className="flex h-full flex-1 flex-col justify-end">
-              <span
-                data-odd={odd ? n : undefined}
-                className={`grow-y block w-full rounded-full transition-[opacity,filter] duration-500 ${
-                  odd ? "h-full" : "h-[10%] bg-line"
-                }`}
-                style={cssVars({ "--d": `${k * 35}ms` }, odd ? { background: tone(odd.color) } : undefined)}
-              />
-            </div>
+            <span
+              key={n}
+              data-odd={odd ? n : undefined}
+              className={`grow-y block flex-1 rounded-full transition-[opacity,filter] duration-500 ${
+                odd ? "h-full" : "h-[10%] bg-line"
+              }`}
+              style={cssVars({ "--d": `${k * 35}ms` }, odd ? { background: tone(odd.color) } : undefined)}
+            />
           );
         })}
       </div>

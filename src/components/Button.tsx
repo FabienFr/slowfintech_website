@@ -47,20 +47,12 @@ export function Button({
   );
 }
 
-/** Flèche qui se renouvelle au survol : l'une sort à droite, l'autre entre par la gauche. */
+/** Flèche qui se renouvelle au survol (sort à droite, revient par la gauche) : un seul SVG, animé en CSS (.arrow). */
 export function Arrow({ className = "" }: { className?: string }) {
-  const path = (
-    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  );
   return (
-    <span aria-hidden="true" className={`relative inline-flex h-4 w-4 overflow-hidden ${className}`}>
-      <svg viewBox="0 0 16 16" className="h-4 w-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-full">
-        {path}
-      </svg>
-      <svg viewBox="0 0 16 16" className="absolute inset-0 h-4 w-4 -translate-x-full transition-transform duration-500 ease-out-expo group-hover:translate-x-0">
-        {path}
-      </svg>
-    </span>
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={`arrow h-4 w-4 shrink-0 ${className}`}>
+      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 

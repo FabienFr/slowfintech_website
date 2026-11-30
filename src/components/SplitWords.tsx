@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { cssVars } from "@/lib/style";
 
 export function SplitWords({
@@ -15,12 +16,12 @@ export function SplitWords({
   return (
     <span className={className}>
       {words.map((word, i) => (
-        <span key={`${word}-${i}`}>
-          <span className="word">
-            <span style={cssVars({ "--i": start + i, "--d": `${delay}ms` })}>{word}</span>
+        <Fragment key={`${word}-${i}`}>
+          <span className="word" style={cssVars({ "--i": start + i, "--d": `${delay}ms` })}>
+            {word}
           </span>
           {i < words.length - 1 ? " " : null}
-        </span>
+        </Fragment>
       ))}
     </span>
   );

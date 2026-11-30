@@ -189,6 +189,15 @@ body::before {
   @apply relative border border-glass-border bg-[var(--glass-soft)] shadow-[var(--glass-shadow-soft)] backdrop-blur-md;
 }
 
+/* Coche dessinée en CSS dans une pastille (un seul élément dans la page) */
+.check-mark::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* Pastille d'icône, comme dans les modales */
 @utility badge-accent {
   @apply inline-flex items-center justify-center rounded-full border border-accent-border bg-accent-soft text-accent-strong;
@@ -432,9 +441,6 @@ svg .pop {
 .word {
   display: inline-block;
 }
-.word > span {
-  display: inline-block;
-}
 
 }
 
@@ -536,6 +542,17 @@ svg .pop {
 }
 /* Encrage par la couleur (gris lisible → couleur finale du mot) : contraste toujours conforme */
 /* La liste est doublée : défiler de la moitié de sa largeur boucle sans à-coup */
+@keyframes arrow-loop {
+  45% {
+    transform: translateX(16px);
+  }
+  46% {
+    transform: translateX(-16px);
+  }
+  100% {
+    transform: none;
+  }
+}
 @keyframes marquee {
   to {
     translate: -50% 0;
@@ -581,7 +598,7 @@ svg .pop {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .word > span {
+  .word {
     animation: word-up 0.9s var(--ease-out-expo) both;
     animation-delay: calc(var(--i, 0) * 40ms + var(--d, 0ms));
   }
@@ -702,6 +719,12 @@ svg .pop {
   }
   .draw-arrow {
     animation: arrow-in 0.6s var(--ease-out-expo) var(--d, 0ms) both;
+  }
+
+  /* Flèche des liens et boutons : elle sort à droite puis revient par la gauche (le SVG coupe le débordement) */
+  .group:hover .arrow path,
+  .group:focus-visible .arrow path {
+    animation: arrow-loop 0.6s var(--ease-out-expo);
   }
 
   /* Pass Ambassadeur : lévitation lente au repos */

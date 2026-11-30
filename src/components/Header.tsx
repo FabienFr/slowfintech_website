@@ -33,7 +33,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center gap-3 px-5 sm:gap-6 sm:px-8">
-        <Link href="/" className="shrink-0">
+        <Link href="/" className="shrink-0 -translate-y-1">
           <Logo />
           <span className="sr-only">, retour à l’accueil</span>
         </Link>
