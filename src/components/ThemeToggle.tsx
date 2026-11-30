@@ -42,18 +42,18 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label="Basculer entre le thème clair et le thème sombre"
-      className={`group relative flex h-10 w-10 items-center justify-center glass-soft rounded-full text-ink transition-colors hover:border-accent ${className}`}
+      className={`group fixed bottom-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-accent-border bg-glass dark:border-accent/70 dark:shadow-[0_0_18px_-6px_var(--accent)] text-accent-strong shadow-lg backdrop-blur-md transition-[border-color,transform] duration-300 ease-out-expo hover:scale-105 hover:border-accent active:scale-95 sm:bottom-6 sm:right-6 ${className}`}
     >
-      {/* Soleil en mode sombre, lune en mode clair : piloté par CSS */}
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px] transition-transform duration-500 ease-out-expo group-hover:rotate-45 dark:hidden">
-        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      {/* Bouton flottant comme dans l'app aldatoo : lune en mode sombre, soleil en mode clair (piloté par CSS) */}
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="hidden h-5 w-5 transition-transform duration-500 ease-out-expo group-hover:-rotate-12 dark:block">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
       </svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="hidden h-[18px] w-[18px] transition-transform duration-500 ease-out-expo group-hover:rotate-90 dark:block">
-        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 transition-transform duration-500 ease-out-expo group-hover:rotate-90 dark:hidden">
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.75" />
         <path
           d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
           strokeLinecap="round"
         />
       </svg>

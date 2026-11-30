@@ -9,7 +9,6 @@ import { ambassadorPrice, footerGroups, socials } from "@/lib/site";
 import { ACCESS_PATH } from "@/lib/demo-access";
 import { Arrow } from "./Button";
 import { Awards, LinkedInIcon, Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 
 function LocalTime() {
   const [time, setTime] = useState<string | null>(null);
@@ -164,7 +163,6 @@ export function Footer() {
             >
               <LinkedInIcon className="h-3.5 w-3.5" />
             </a>
-            <ThemeToggle className="!h-8 !w-8" />
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

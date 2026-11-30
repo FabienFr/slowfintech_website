@@ -7,7 +7,6 @@ import { nav } from "@/lib/site";
 import { ACCESS_PATH } from "@/lib/demo-access";
 import { Arrow } from "./Button";
 import { Logo } from "./Logo";
-import { ThemeToggle } from "./ThemeToggle";
 import { delay } from "@/lib/style";
 
 export function Header() {
@@ -61,7 +60,6 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
-          <ThemeToggle />
           <Link
             href="/contact"
             className="btn-accent group hidden h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium transition-[filter] hover:brightness-110 lg:inline-flex"

@@ -3,6 +3,7 @@ import { Instrument_Serif } from "next/font/google";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import "./globals.css";
 
 const serif = Instrument_Serif({
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="contenu">{children}</main>
         <Footer />
+        <ThemeToggle />
       </body>
     </html>
   );
