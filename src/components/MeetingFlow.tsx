@@ -5,24 +5,22 @@ import { delay } from "@/lib/style";
 
 type Step = { n: string; title: string; text: string };
 
-// Minute du rendez-vous à laquelle chaque étape se termine (illustratif)
-const minutes = [8, 20, 34, 45];
-
 /**
  * « Quatre étapes, un seul rendez-vous » racontées au défilement :
- * un écran aldatoo stylisé reste à l'écran et change à chaque étape, l'horloge du rendez-vous avance.
+ * un écran aldatoo stylisé reste à l'écran et change à chaque étape, la barre de progression avance.
  */
 export function MeetingFlow({ steps }: { steps: Step[] }) {
   // Grand écran : l'étape au milieu de l'écran devient active ; sur mobile, on la choisit au toucher
   const { active, setActive, register } = useScrollSpy("(min-width: 1024px)");
-  const minute = useTween(minutes[active] ?? 45, 900);
+  const total = steps.length;
+  const progress = useTween(active + 1, 900);
 
   return (
     <div className="grid gap-12 lg:grid-cols-12">
       {/* Écran : collé pendant que les étapes défilent */}
       <div className="lg:sticky lg:top-28 lg:col-span-6 lg:self-start">
         <figure className="glass rounded-3xl p-5 sm:p-6" aria-label="Illustration de l’écran aldatoo pendant un rendez-vous">
-          {/* Barre de fenêtre + horloge */}
+          {/* Barre de fenêtre */}
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               {[0, 1, 2].map((i) => (
@@ -35,14 +33,16 @@ export function MeetingFlow({ steps }: { steps: Step[] }) {
           </div>
 
           <div className="mt-5 flex items-center gap-4">
-            <span className="font-mono text-[13px] tabular-nums text-ink">{String(Math.round(minute)).padStart(2, "0")}:00</span>
+            <span className="text-[13px] text-muted">
+              Étape <span className="font-mono tabular-nums text-ink">{active + 1}</span>
+            </span>
             <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-line">
               <span
                 className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[var(--accent-to)] to-[var(--accent-from)]"
-                style={{ width: `${(minute / 45) * 100}%` }}
+                style={{ width: `${(progress / total) * 100}%` }}
               />
             </div>
-            <span className="font-mono text-[13px] tabular-nums text-muted">45:00</span>
+            <span className="font-mono text-[13px] tabular-nums text-muted">/ {total}</span>
           </div>
 
           {/* Contenu de l'écran : remonté à chaque étape pour rejouer l'entrée */}
@@ -73,10 +73,7 @@ export function MeetingFlow({ steps }: { steps: Step[] }) {
                 aria-pressed={on}
                 className={`block w-full py-8 text-left transition-opacity duration-500 ease-out-expo lg:cursor-default ${on ? "opacity-100" : "opacity-60"}`}
               >
-                <span className="flex items-baseline gap-4">
-                  <span className="text-[13px] tabular-nums text-accent-strong">{s.n}</span>
-                  <span className="font-mono text-[12px] tabular-nums text-muted">→ {String(minutes[i]).padStart(2, "0")}:00</span>
-                </span>
+                <span className="text-[13px] tabular-nums text-accent-strong">{s.n}</span>
                 <span className="display mt-4 block text-4xl text-ink sm:text-5xl">{s.title}</span>
                 <span className="mt-4 block max-w-md text-[16px] leading-relaxed text-text">{s.text}</span>
               </button>
@@ -203,7 +200,7 @@ function Report() {
         <ul className="space-y-2 text-[13px] text-text">
           <li>✓ À vos couleurs</li>
           <li>✓ Raisonnement détaillé</li>
-          <li className="text-accent-strong">✓ Remis au client · 45:00</li>
+          <li className="text-accent-strong">✓ Remis au client</li>
         </ul>
       </div>
     </div>
