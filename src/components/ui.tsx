@@ -44,6 +44,20 @@ export function Panel({
   return <Tag className={`${material} ${className}`}>{children}</Tag>;
 }
 
+/**
+ * Numéro d'une étape ou d'un élément de liste : pastille ronde et neutre,
+ * pour ne pas être confondu avec le numéro de section (vert, à deux chiffres, dans l'eyebrow).
+ */
+export function StepNumber({ n, className = "" }: { n: number | string; className?: string }) {
+  return (
+    <span
+      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-[12px] font-medium tabular-nums text-ink ${className}`}
+    >
+      {Number(n)}
+    </span>
+  );
+}
+
 export function Eyebrow({ index, children }: { index?: string; children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.2em] text-muted">

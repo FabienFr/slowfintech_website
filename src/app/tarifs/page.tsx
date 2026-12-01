@@ -4,7 +4,7 @@ import { Button, TextLink } from "@/components/Button";
 import { FaqSection } from "@/components/FaqSection";
 import { InView } from "@/components/motion";
 import { PricingCalculator } from "@/components/PricingCalculator";
-import { Check, Eyebrow, PageHero, Section, SectionHeader } from "@/components/ui";
+import { Check, Eyebrow, PageHero, Section, SectionHeader, StepNumber } from "@/components/ui";
 import { ambassadorPerks, ambassadorPrice, ambassadorSeats, listPrice } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -179,7 +179,7 @@ export default function PricingPage() {
             <ol className="mt-12">
               {ambassadorPerks.map((p, i) => (
                 <li key={p.title} className="reveal rule grid grid-cols-[2.5rem_1fr] gap-4 py-6">
-                  <span className="pt-1 font-mono text-[12px] tabular-nums text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
+                  <StepNumber n={i + 1} className="mt-1" />
                   <div>
                     <h3 className="display text-3xl text-ink">{p.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
@@ -204,8 +204,8 @@ export default function PricingPage() {
             <div className="mt-14 space-y-12">
               {featureGroups.map((g, i) => (
                 <div key={g.title} className="reveal grid gap-6 sm:grid-cols-[12rem_1fr]">
-                  <p className="flex items-baseline gap-3">
-                    <span className="text-[13px] tabular-nums text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="flex items-center gap-3">
+                    <StepNumber n={i + 1} />
                     <span className="display text-2xl text-ink">{g.title}</span>
                   </p>
                   <ul>

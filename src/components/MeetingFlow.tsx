@@ -2,6 +2,7 @@
 
 import { useScrollSpy, useTween } from "./motion";
 import { delay } from "@/lib/style";
+import { StepNumber } from "./ui";
 
 type Step = { n: string; title: string; text: string };
 
@@ -27,14 +28,14 @@ export function MeetingFlow({ steps }: { steps: Step[] }) {
                 <span key={i} className="h-2.5 w-2.5 rounded-full bg-line" />
               ))}
               <span className="ml-3 text-[13px] font-medium text-ink">aldatoo</span>
-              <span className="text-[13px] text-muted">· Dossier client 128</span>
+              <span className="text-[13px] text-muted">· Dossier client</span>
             </div>
             <span className="badge-accent px-2.5 py-1 text-[10px] uppercase tracking-[0.16em]">Illustration</span>
           </div>
 
           <div className="mt-5 flex items-center gap-4">
             <span className="text-[13px] text-muted">
-              Étape <span className="font-mono tabular-nums text-ink">{active + 1}</span>
+              Étape <span className="font-mono tabular-nums text-ink">{active + 1}</span> / {total}
             </span>
             <div className="relative h-1 flex-1 overflow-hidden rounded-full bg-line">
               <span
@@ -42,7 +43,6 @@ export function MeetingFlow({ steps }: { steps: Step[] }) {
                 style={{ width: `${(progress / total) * 100}%` }}
               />
             </div>
-            <span className="font-mono text-[13px] tabular-nums text-muted">/ {total}</span>
           </div>
 
           {/* Contenu de l'écran : remonté à chaque étape pour rejouer l'entrée */}
@@ -73,7 +73,7 @@ export function MeetingFlow({ steps }: { steps: Step[] }) {
                 aria-pressed={on}
                 className={`block w-full py-8 text-left transition-opacity duration-500 ease-out-expo lg:cursor-default ${on ? "opacity-100" : "opacity-60"}`}
               >
-                <span className="text-[13px] tabular-nums text-accent-strong">{s.n}</span>
+                <StepNumber n={s.n} />
                 <span className="display mt-4 block text-4xl text-ink sm:text-5xl">{s.title}</span>
                 <span className="mt-4 block max-w-md text-[16px] leading-relaxed text-text">{s.text}</span>
               </button>

@@ -4,7 +4,7 @@ import { ModelTraining } from "@/components/ModelTraining";
 import { PillarFigures } from "@/components/PillarFigures";
 import { TeamWeave } from "@/components/TeamWeave";
 import { CountUp, Loops } from "@/components/motion";
-import { Check, PageHero, Section, SectionHeader } from "@/components/ui";
+import { Check, PageHero, Section, SectionHeader, StepNumber } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Le Lab",
@@ -118,7 +118,7 @@ export default function LabPage() {
             <ol className="mt-14">
               {cycle.map((c) => (
                 <li key={c.n} className="reveal rule grid grid-cols-[3rem_1fr] gap-4 py-8">
-                  <span className="text-[13px] tabular-nums text-accent-strong">{c.n}</span>
+                  <StepNumber n={c.n} />
                   <div>
                     <h3 className="text-xl font-medium text-ink">{c.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted">{c.text}</p>
