@@ -38,10 +38,23 @@ export function useReveal<T extends Element>({ threshold = 0, fold = 0.8 } = {})
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion() || el.getBoundingClientRect().top < innerHeight * fold) return;
-    setState("waiting");
+    if (!el || prefersReducedMotion()) return;
+    // La position initiale vient du premier rappel de l'observer (calculée avec le rendu de l'image),
+    // pas de getBoundingClientRect() : une lecture synchrone juste après l'hydratation forcerait un reflow.
+    let first = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
+        if (first) {
+          first = false;
+          if (entry.boundingClientRect.top < innerHeight * fold) {
+            observer.disconnect();
+            return;
+          }
+          if (!entry.isIntersecting) {
+            setState("waiting");
+            return;
+          }
+        }
         if (!entry.isIntersecting) return;
         setState("shown");
         observer.disconnect();

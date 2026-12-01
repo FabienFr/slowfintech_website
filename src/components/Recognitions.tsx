@@ -15,7 +15,7 @@ export function Recognitions() {
         <Award title="Projet labellisé" detail="Finance Innovation, 2023">
           <span
             aria-hidden="true"
-            className="block aspect-[300/242] h-28 bg-ink [mask:url(/brand/projet-labellise.png)_center/contain_no-repeat]"
+            className="block aspect-[300/242] h-28 bg-ink [mask:url(/brand/projet-labellise.webp)_center/contain_no-repeat]"
           />
         </Award>
         <Award title="101 Femmes Entrepreneures" detail="Nahima Selouane, reçue à Matignon">

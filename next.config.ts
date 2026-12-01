@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   // Mémoïsation automatique des composants (stable depuis Next 16)
   reactCompiler: true,
+  // AVIF en priorité (logos plus légers qu'en WebP), WebP en repli
+  images: { formats: ["image/avif", "image/webp"] },
   // Testé : experimental.inlineCss supprime l'avertissement « chaîne de requêtes critiques »
   // mais dégrade le LCP mobile (HTML plus lourd sur chaque page). Laissé désactivé.
   async redirects() {

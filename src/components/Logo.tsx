@@ -14,8 +14,8 @@ export function Logo({ variant = "wordmark", className = "" }: { variant?: "word
         aria-hidden="true"
         className={`block bg-current ${
           full
-            ? "aspect-[900/228] h-14 [mask:url(/brand/slowfintech.png)_center/contain_no-repeat]"
-            : "aspect-[640/89] h-[26px] [mask:url(/brand/slowfintech-wordmark.png)_center/contain_no-repeat]"
+            ? "aspect-[900/228] h-14 [mask:url(/brand/slowfintech.webp)_center/contain_no-repeat]"
+            : "aspect-[640/89] h-[26px] [mask:url(/brand/slowfintech-wordmark.webp)_center/contain_no-repeat]"
         }`}
       />
       <span className="sr-only">Slowfintech</span>
@@ -53,7 +53,7 @@ export function Awards({ className = "" }: { className?: string }) {
       <li title="Projet labellisé Finance Innovation, 2023">
         <span
           aria-hidden="true"
-          className="block aspect-[300/242] h-16 bg-ink [mask:url(/brand/projet-labellise.png)_center/contain_no-repeat]"
+          className="block aspect-[300/242] h-16 bg-ink [mask:url(/brand/projet-labellise.webp)_center/contain_no-repeat]"
         />
         <span className="sr-only">Projet labellisé Finance Innovation, 2023</span>
       </li>

@@ -98,7 +98,8 @@ export function CapabilityDial({ items }: { items: Item[] }) {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(measure);
     };
-    measure();
+    // Première mesure à la prochaine image plutôt que tout de suite (évite un reflow forcé à l'hydratation)
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
