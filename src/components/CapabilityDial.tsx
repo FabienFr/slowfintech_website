@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { seededRandom } from "@/lib/random";
-import { cssVars } from "@/lib/style";
+import { pinnedStickyClass, pinnedTrackClass, usePinnedSteps } from "./motion";
 
 type Item = { title: string; text: string };
 
@@ -16,7 +16,6 @@ const GAP = 2.2; // écart entre secteurs, en degrés
 const CYCLE_MS = 4800;
 /** Défilement consacré à chaque capacité sur grand écran, en % de hauteur d’écran. */
 const SCROLL_PER_ITEM = 45;
-const DESKTOP = "(min-width: 1024px)";
 
 const polar = (r: number, deg: number) => {
   const rad = ((deg - 90) * Math.PI) / 180;
@@ -45,12 +44,8 @@ export function CapabilityDial({ items }: { items: Item[] }) {
   const [autoplay, setAutoplay] = useState(true);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
-  // Grand écran : le cadran est épinglé et le défilement fait tourner l'aiguille. Mobile : cycle automatique.
-  const [scrollDriven, setScrollDriven] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLSpanElement>(null);
-  const activeRef = useRef(0);
 
   // L'aiguille tourne toujours par le chemin le plus court
   const select = (index: number) => {
@@ -60,8 +55,19 @@ export function CapabilityDial({ items }: { items: Item[] }) {
       return current + delta;
     });
     setActive(index);
-    activeRef.current = index;
   };
+
+  // Grand écran : le cadran est épinglé et le défilement fait tourner l'aiguille. Mobile : cycle automatique.
+  const {
+    trackRef,
+    pinned: scrollDriven,
+    scrollToStep,
+    trackStyle,
+  } = usePinnedSteps(count, {
+    perStep: SCROLL_PER_ITEM,
+    onStep: select,
+    onProgress: (fraction) => barRef.current?.style.setProperty("scale", `${fraction} 1`),
+  });
 
   // Démarre le cycle quand le cadran est visible
   useEffect(() => {
@@ -71,44 +77,6 @@ export function CapabilityDial({ items }: { items: Item[] }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    const media = window.matchMedia(DESKTOP);
-    const update = () => setScrollDriven(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  // Position dans la piste → capacité active + avancement de la barre
-  useEffect(() => {
-    if (!scrollDriven) return;
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const track = trackRef.current;
-      if (!track) return;
-      const { top, height } = track.getBoundingClientRect();
-      const progress = Math.min(Math.max(-top / (height - window.innerHeight), 0), 0.9999);
-      const position = progress * count;
-      const index = Math.floor(position);
-      if (index !== activeRef.current) select(index);
-      barRef.current?.style.setProperty("scale", `${position - index} 1`);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
-    };
-    // Première mesure à la prochaine image plutôt que tout de suite (évite un reflow forcé à l'hydratation)
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scrollDriven, count]);
 
   const running = !scrollDriven && autoplay && inView && !paused;
 
@@ -122,12 +90,8 @@ export function CapabilityDial({ items }: { items: Item[] }) {
   // Un choix de l'utilisateur arrête le cycle automatique
   // En mode défilement, un clic fait défiler jusqu'à la capacité choisie
   const choose = (index: number) => {
-    const track = trackRef.current;
-    if (scrollDriven && track) {
-      const span = track.offsetHeight - window.innerHeight;
-      const top = track.getBoundingClientRect().top + window.scrollY + ((index + 0.5) / count) * span;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    if (scrollDriven) {
+      scrollToStep(index);
       return;
     }
     setAutoplay(false);
@@ -147,10 +111,10 @@ export function CapabilityDial({ items }: { items: Item[] }) {
   const [nx, ny] = polar(R_IN - 14, 0);
 
   return (
-    <div ref={trackRef} className="lg:h-[calc(100svh+var(--steps)*1svh)]" style={cssVars({ "--steps": count * SCROLL_PER_ITEM })}>
+    <div ref={trackRef} className={pinnedTrackClass} style={trackStyle}>
       <div
         ref={rootRef}
-        className="grid items-center gap-14 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-12 lg:pt-[72px]"
+        className={`grid items-center gap-14 lg:grid-cols-12 ${pinnedStickyClass}`}
         onPointerEnter={() => setPaused(true)}
         onPointerLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}

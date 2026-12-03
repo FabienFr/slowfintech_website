@@ -97,6 +97,85 @@ export function useScrollSpy(media?: string) {
   return { active, setActive, register };
 }
 
+/** Grand écran, là où les sections à étapes sont épinglées. Doit correspondre au préfixe `lg:` des classes de piste. */
+export const PINNED_MEDIA = "(min-width: 1024px)";
+
+/** Classes de la piste (hauteur = un écran + le défilement consacré aux étapes) et du bloc épinglé dedans. */
+export const pinnedTrackClass = "lg:h-[calc(100svh+var(--steps)*1svh)]";
+export const pinnedStickyClass = "lg:sticky lg:top-0 lg:h-svh lg:pt-[72px]";
+
+/**
+ * Section « épinglée » : sur grand écran, le bloc reste à l'écran et le défilement fait avancer les étapes une à une.
+ * `onStep(index)` est appelé à chaque changement d'étape, `onProgress(fraction)` à chaque image (avancement dans l'étape).
+ * Ailleurs (mobile), `pinned` vaut false : le composant garde son comportement autonome (toucher, cycle, minuterie).
+ * `perStep` : défilement consacré à chaque étape, en % de hauteur d'écran.
+ */
+export function usePinnedSteps(
+  count: number,
+  { perStep = 45, onStep, onProgress }: { perStep?: number; onStep?: (index: number) => void; onProgress?: (fraction: number) => void } = {},
+) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  const handlers = useRef({ onStep, onProgress });
+
+  useEffect(() => {
+    handlers.current = { onStep, onProgress };
+  });
+
+  useEffect(() => {
+    const media = window.matchMedia(PINNED_MEDIA);
+    const update = () => setPinned(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  // Position dans la piste → étape active + avancement. Mesure groupée à l'image suivante (pas de reflow forcé).
+  useEffect(() => {
+    if (!pinned) return;
+    let frame = 0;
+    let current = -1;
+    const measure = () => {
+      frame = 0;
+      const track = trackRef.current;
+      if (!track) return;
+      const { top, height } = track.getBoundingClientRect();
+      const progress = Math.min(Math.max(-top / (height - window.innerHeight), 0), 0.9999);
+      const position = progress * count;
+      const index = Math.floor(position);
+      if (index !== current) {
+        current = index;
+        handlers.current.onStep?.(index);
+      }
+      handlers.current.onProgress?.(position - index);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pinned, count]);
+
+  /** Fait défiler jusqu'au milieu de l'étape choisie (clic sur un élément quand la section est épinglée). */
+  const scrollToStep = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const span = track.offsetHeight - window.innerHeight;
+    const top = track.getBoundingClientRect().top + window.scrollY + ((index + 0.5) / count) * span;
+    window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+
+  const trackStyle = { "--steps": count * perStep } as React.CSSProperties;
+
+  return { trackRef, pinned, scrollToStep, trackStyle };
+}
+
 /** Interpole une valeur numérique vers sa cible. Sert aux simulateurs. */
 export function useTween(target: number, duration = 900) {
   const [value, setValue] = useState(target);
