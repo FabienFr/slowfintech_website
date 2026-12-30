@@ -1,6 +1,6 @@
 # Slowfintech
 
-Site vitrine Next.js 16 (React 19.3, React Compiler, Tailwind v4) pour Slowfintech : aldatoo, Deep4Climate, le lab, les ambassadeurs et le contact.
+Site vitrine Next.js 16 (React 19.3, React Compiler, Tailwind v4) pour Slowfintech : aldatoo, Deep4Climate, le lab et le contact.
 
 ## Charte et thèmes
 
@@ -36,7 +36,7 @@ Puis ouvrir [http://localhost:3000](http://localhost:3000).
 - `/` accueil
 - `/engagement`
 - `/aldatoo`
-- `/tarifs` offre ambassadeurs 49 € HT et simulateur (`/ambassadeurs` redirige ici)
+- `/tarifs` tarifs aldatoo (89 € HT) et simulateur (`/ambassadeurs` redirige ici)
 - `/deep4climate`
 - `/lab`
 - `/articles` et `/articles/[slug]`

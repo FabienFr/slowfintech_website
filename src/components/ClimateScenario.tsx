@@ -17,7 +17,7 @@ const order: Key[] = ["1.5", "2", "3"];
 
 const sectorNames = ["Immobilier", "Agriculture", "Logistique", "Industrie"];
 
-export function ClimateScenario() {
+export function ClimateScenario({ kicker = "Scénario climatique" }: { kicker?: string }) {
   const [key, setKey] = useState<Key>("2");
   const scenario = scenarios[key];
   const score = useTween(scenario.score);
@@ -28,7 +28,7 @@ export function ClimateScenario() {
     <figure className="glass rounded-3xl p-6 sm:p-7">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">Deep4Climate</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted">{kicker}</p>
           <p className="mt-1 text-[15px] font-medium text-ink">Exposition climatique d’un portefeuille</p>
         </div>
         <span className="badge-accent gap-2 px-2.5 py-1 text-[10px] uppercase tracking-[0.16em]">

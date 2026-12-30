@@ -1,23 +1,12 @@
-import Link from "@/components/Link";
-import { Arrow, Button, TextLink } from "@/components/Button";
+import { Button, TextLink } from "@/components/Button";
 import { ClimateScenario } from "@/components/ClimateScenario";
 import { Spotlight } from "@/components/motion";
 import { OddTeaser } from "@/components/OddTeaser";
 import { Recognitions } from "@/components/Recognitions";
 import { AldatooLogo, Deep4ClimateLogo } from "@/components/Logo";
 import { SplitWords } from "@/components/SplitWords";
-import { TraceLedger, type Guarantee } from "@/components/TraceLedger";
 import { Check, Container, Eyebrow, HeroBackdrop, Panel, Section, SectionHeader } from "@/components/ui";
-import { ambassadorPrice, partners } from "@/lib/site";
-
-const trust: Guarantee[] = [
-  { title: "Souverain", text: "Données et hébergement en France, dans un centre de données écologique.", log: ["Hébergement", "France · centre de données bas-carbone"] },
-  { title: "Conforme RGPD", text: "Accord de traitement des données fourni à chaque client.", log: ["Données client", "RGPD · accord de traitement signé"] },
-  { title: "Explicable", text: "Modèles interprétables : chaque résultat peut être justifié en comité.", log: ["Modèle", "Interprétable · facteurs exposés"] },
-  { title: "Devoir de conseil", text: "Pensé pour les obligations des métiers réglementés du conseil.", log: ["Devoir de conseil", "Recommandation tracée · PDF archivé"] },
-];
-
-
+import { listPrice, partners } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -40,22 +29,13 @@ export default function HomePage() {
               placement et d’investissement. Traçables, explicables, hébergés en France.
             </p>
             <div className="fade-up mt-10 flex flex-wrap gap-3 [--d:700ms]">
-              <Button href="/contact" arrow>
-                Demander une démo
+              <Button href="#solutions" arrow>
+                Découvrir nos solutions
               </Button>
-              <Button href="/aldatoo" variant="outline">
-                Découvrir aldatoo
+              <Button href="/contact" variant="outline">
+                Nous contacter
               </Button>
             </div>
-            <Link
-              href="/aldatoo"
-              className="fade-up glass-soft group mt-6 inline-flex items-center gap-4 rounded-full py-2 pl-3 pr-5 transition-colors hover:border-accent [--d:780ms]"
-            >
-              <AldatooLogo className="h-7" />
-              <span className="h-5 w-px bg-line" aria-hidden="true" />
-              <span className="text-[13px] text-text">Le conseil RSE pour les intermédiaires ORIAS</span>
-              <Arrow className="text-accent-strong" />
-            </Link>
           </div>
           <div className="fade-up lg:col-span-5 lg:pt-6 [--d:800ms]">
             <ClimateScenario />
@@ -98,7 +78,7 @@ export default function HomePage() {
             meta="Intermédiaires ORIAS (IOBSP, COA, CGP, CIF) · banques · experts-comptables · TPE et PME"
             footnote={
               <>
-                Dès <span className="display text-3xl text-ink">{ambassadorPrice}&nbsp;€</span> HT / mois / utilisateur
+                <span className="display text-3xl text-ink">{listPrice}&nbsp;€</span> HT / mois / utilisateur
               </>
             }
             href="/aldatoo"
@@ -130,34 +110,9 @@ export default function HomePage() {
 
 
       <Section>
-        <SectionHeader
-          index="02"
-          eyebrow="Confiance"
-          title={
-            <>
-              Conçu pour les métiers <em>réglementés</em>.
-            </>
-          }
-          lead="Security by Design : la sécurité, la souveraineté et la traçabilité sont posées dès la conception, pas ajoutées après coup."
-        />
-        <div className="mt-20">
-          <TraceLedger items={trust} />
-        </div>
-        <div className="reveal rule mt-20 grid gap-6 pt-8 sm:grid-cols-12 sm:items-end">
-          <p className="display text-6xl tabular-nums text-ink sm:col-span-4 lg:col-span-3">
-            0,06&nbsp;g <span className="text-2xl text-muted">CO₂</span>
-          </p>
-          <p className="text-[15px] leading-relaxed text-muted sm:col-span-8 lg:col-span-6">
-            <span className="font-medium text-ink">Numérique responsable.</span> C’est ce qu’émet une page de ce site, moins que 91&nbsp;% des
-            pages mesurées par Website Carbon.
-          </p>
-        </div>
-      </Section>
-
-      <Section>
         <Panel className="reveal grid gap-14 p-8 sm:p-14 lg:grid-cols-12 lg:gap-10">
           <figure className="flex flex-col lg:col-span-7">
-            <Eyebrow index="03">Notre engagement</Eyebrow>
+            <Eyebrow index="02">Notre engagement</Eyebrow>
             <span aria-hidden="true" className="display mt-8 block h-14 text-[7rem] leading-none text-accent">
               “
             </span>
@@ -189,7 +144,7 @@ export default function HomePage() {
 
       <Section>
         <SectionHeader
-          index="04"
+          index="03"
           eyebrow="Reconnaissances"
           title={
             <>

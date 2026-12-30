@@ -3,7 +3,7 @@
 import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav } from "@/lib/site";
+import { demoLinks, nav, productForPath } from "@/lib/site";
 import { ACCESS_PATH } from "@/lib/demo-access";
 import { Arrow } from "./Button";
 import { Logo } from "./Logo";
@@ -32,6 +32,9 @@ export function Header() {
 
 
   if (pathname === ACCESS_PATH) return null;
+
+  const product = productForPath(pathname);
+  const cta = product ? { href: demoLinks[product], label: "Demander une démo" } : { href: "/contact", label: "Nous contacter" };
 
   return (
     <header
@@ -69,10 +72,10 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
           <Link
-            href="/contact"
+            href={cta.href}
             className="btn-accent group hidden h-10 items-center gap-2 rounded-full px-5 text-[14px] font-medium transition-[filter] hover:brightness-110 lg:inline-flex"
           >
-            Demander une démo
+            {cta.label}
             <Arrow />
           </Link>
           <button
@@ -104,8 +107,8 @@ export function Header() {
               </li>
             ))}
             <li className="pt-6">
-              <Link href="/contact" className="btn-accent inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium">
-                Demander une démo
+              <Link href={cta.href} className="btn-accent inline-flex h-12 items-center rounded-full px-6 text-[15px] font-medium">
+                {cta.label}
               </Link>
             </li>
           </ul>

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { submitNewsletter } from "@/app/actions";
 import { idleState } from "@/lib/form-state";
-import { ambassadorPrice, footerGroups, socials } from "@/lib/site";
+import { aldatooAppUrl, demoLinks, footerGroups, productForPath, socials } from "@/lib/site";
 import { ACCESS_PATH } from "@/lib/demo-access";
 import { Arrow } from "./Button";
 import { Awards, LinkedInIcon, Logo } from "./Logo";
@@ -28,33 +28,47 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname === ACCESS_PATH) return null;
 
+  // Le cartouche n'existe que sur l'accueil (contact général) et sur les pages produit (démo du produit concerné)
+  const product = productForPath(pathname);
+  const showCallout = pathname === "/" || product !== null;
+
   return (
     <footer className="relative mt-12 overflow-hidden text-ink">
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <div className="glass reveal grid gap-10 rounded-3xl p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-14">
-          <div className="lg:col-span-7">
-            <p className="flex items-start gap-2 text-[12px] text-muted">
-              <span className="relative mt-[5px] flex h-2 w-2 shrink-0" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              <span>
-                Pays Basque · <LocalTime /> · réponse sous 48&nbsp;h ouvrées
-              </span>
-            </p>
-            <h2 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl">
-              Innover <em className="accent-gradient">avec sens.</em>
-            </h2>
-            <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">
-              L’innovation qui compte n’impressionne pas, elle préserve. Parlons de vos décisions et de ce que le climat y change.
-            </p>
-          </div>
+        {showCallout ? (
+          <div className="glass reveal grid gap-10 rounded-3xl p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-14">
+            <div className="lg:col-span-7">
+              <p className="flex items-start gap-2 text-[12px] text-muted">
+                <span className="relative mt-[5px] flex h-2 w-2 shrink-0" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
+                <span>
+                  Pays Basque · <LocalTime /> · réponse sous 48&nbsp;h ouvrées
+                </span>
+              </p>
+              <h2 className="display mt-6 text-4xl sm:text-5xl lg:text-6xl">
+                Innover <em className="accent-gradient">avec sens.</em>
+              </h2>
+              <p className="mt-5 max-w-md text-[16px] leading-relaxed text-muted">
+                L’innovation qui compte n’impressionne pas, elle préserve. Parlons de vos décisions et de ce que le climat y change.
+              </p>
+            </div>
 
-          <div className="grid gap-3 lg:col-span-5">
-            <ActionTile href="/contact" kicker="30 minutes" title="Demander une démo" primary />
-            <ActionTile href="/tarifs" kicker={`Dès ${ambassadorPrice} € HT / mois`} title="Devenir ambassadeur" />
+            <div className="grid gap-3 lg:col-span-5">
+              {product === "aldatoo" ? (
+                <>
+                  <ActionTile href={demoLinks.aldatoo} kicker="aldatoo · 30 minutes" title="Demander une démo" primary />
+                  <ActionTile href={aldatooAppUrl} kicker="La plateforme" title="Accéder à aldatoo" />
+                </>
+              ) : product === "deep4climate" ? (
+                <ActionTile href={demoLinks.deep4climate} kicker="Deep4Climate" title="Demander une démo" primary />
+              ) : (
+                <ActionTile href="/contact" kicker="Une question, un projet" title="Nous contacter" primary />
+              )}
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div className="grid gap-12 pb-12 pt-20 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -142,7 +156,7 @@ export function Footer() {
 
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         {/* Filigrane */}
-        <div aria-hidden="true" className="footer-watermark mt-10 aspect-[2400/332] w-full select-none bg-ink" />
+        <div aria-hidden="true" className="footer-watermark mt-10 aspect-[2400/361] w-full select-none bg-ink" />
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 text-[12px] text-muted">
           <p>© {new Date().getFullYear()} Slowfin Tech SAS</p>

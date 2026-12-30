@@ -13,7 +13,7 @@ export const footerGroups = [
     links: [
       { href: "/aldatoo", label: "aldatoo" },
       { href: "/deep4climate", label: "Deep4Climate" },
-      { href: "/tarifs", label: "Tarifs" },
+      { href: "/tarifs", label: "Tarifs aldatoo" },
     ],
   },
   {
@@ -28,7 +28,6 @@ export const footerGroups = [
     title: "Ressources",
     links: [
       { href: "/articles", label: "Actualités" },
-      { href: "/tarifs#offres", label: "Ambassadeurs" },
       { href: "/confidentialite", label: "Confidentialité" },
     ],
   },
@@ -87,9 +86,8 @@ export const roles = [
 // Sujet de la demande : permet de router le message vers la bonne personne
 export const subjects = [
   { value: "demo", label: "Une démo d’aldatoo" },
-  { value: "ambassadeur", label: "L’offre ambassadeur" },
   { value: "tarifs", label: "Une question sur les tarifs" },
-  { value: "deep4climate", label: "L’accès anticipé Deep4Climate" },
+  { value: "deep4climate", label: "Une démo ou l’accès anticipé Deep4Climate" },
   { value: "partenariat", label: "Un partenariat avec le Lab" },
   { value: "support", label: "Le support (déjà client)" },
   { value: "autre", label: "Autre chose" },
@@ -99,14 +97,6 @@ export const contact = {
   // Adresse reprise de la maquette de la DG : à confirmer avant mise en ligne
   email: "contact@slowfintech.com",
 } as const;
-
-// Ce que reçoivent les ambassadeurs, en plus du tarif (maquette de la DG, validé)
-export const ambassadorPerks = [
-  { title: "Visibilité", text: "Votre cabinet présenté comme ambassadeur sur notre site et nos réseaux." },
-  { title: "Accès prioritaire", text: "Les nouvelles fonctionnalités entre vos mains avant leur sortie officielle." },
-  { title: "Support dédié", text: "Un interlocuteur de l’équipe, expert RSE, pour vous et vos collaborateurs." },
-  { title: "Badge ambassadeur", text: "À afficher sur votre site et dans vos signatures d’e-mail." },
-] as const;
 
 export const timings = [
   { value: "lt3", label: "Moins de 3 mois" },
@@ -145,9 +135,23 @@ export const faqs = [
   },
 ] as const;
 
+// Tarif aldatoo, en € HT par mois et par utilisateur
 export const listPrice = 89;
-export const ambassadorPrice = 49;
-export const ambassadorSeats = 50;
+
+// Plateforme aldatoo. Ne pas pointer vers aldatoo.com : ce domaine redirige vers la page /aldatoo de ce site.
+export const aldatooAppUrl = "https://app.aldatoo.com/sign-up";
+
+export const demoLinks = {
+  aldatoo: "/contact?sujet=demo",
+  deep4climate: "/contact?sujet=deep4climate",
+} as const;
+
+/** Produit présenté par la page : les appels à la démo n'apparaissent que là où ils concernent le bon produit. */
+export function productForPath(pathname: string): keyof typeof demoLinks | null {
+  if (pathname.startsWith("/aldatoo") || pathname.startsWith("/tarifs")) return "aldatoo";
+  if (pathname.startsWith("/deep4climate")) return "deep4climate";
+  return null;
+}
 
 export const aldatooFeatures = [
   "Analyses comparatives illimitées",

@@ -7,6 +7,7 @@ import { Deep4ClimateLogo } from "@/components/Logo";
 import { Loops } from "@/components/motion";
 import { ClimateScenario } from "@/components/ClimateScenario";
 import { PageHero, Section, SectionHeader } from "@/components/ui";
+import { demoLinks } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Deep4Climate",
@@ -39,13 +40,13 @@ export default function Deep4ClimatePage() {
         lead="Deep4Climate transforme des données climatiques complexes en décisions claires, de la startup à la multinationale et aux institutionnels. Visualiser, comprendre, agir."
         actions={
           <>
-            <Button href="/contact" arrow>
+            <Button href={demoLinks.deep4climate} arrow>
               Rejoindre l’accès anticipé
             </Button>
           </>
         }
       >
-        <ClimateScenario />
+        <ClimateScenario kicker="Deep4Climate" />
       </PageHero>
 
       <Section>

@@ -6,7 +6,7 @@ import { MeetingFlow } from "@/components/MeetingFlow";
 import { SuiteBento } from "@/components/SuiteBento";
 import { CountUp } from "@/components/motion";
 import { PageHero, Panel, Section, SectionHeader } from "@/components/ui";
-import { ambassadorPrice } from "@/lib/site";
+import { aldatooAppUrl, demoLinks, listPrice } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "aldatoo · le conseil RSE pour les intermédiaires ORIAS",
@@ -32,12 +32,10 @@ export default function AldatooPage() {
         lead="L’application des intermédiaires ORIAS pour intégrer la RSE à chaque conseil : vous recueillez les préférences de durabilité, vous argumentez mieux, vous concluez plus vite, et votre devoir de conseil reste tracé."
         actions={
           <>
-            <Button href="/contact" arrow>
-              Demander une démo
-            </Button>
-            <Button href="/tarifs" variant="outline">
-              Voir les tarifs
-            </Button>
+            <DemoActions />
+            <div className="w-full pt-2">
+              <TextLink href="/tarifs">Voir les tarifs</TextLink>
+            </div>
           </>
         }
       >
@@ -88,6 +86,7 @@ export default function AldatooPage() {
         <div className="mt-16">
           <MeetingFlow steps={steps} />
         </div>
+        <Callout title="Voyez-le sur un de vos dossiers." text="Une démo de 30 minutes, adaptée à votre activité." />
       </Section>
 
       <Section>
@@ -103,9 +102,9 @@ export default function AldatooPage() {
           aside={
             <div className="flex flex-wrap items-center gap-6">
               <Button href="/tarifs" arrow>
-                Dès {ambassadorPrice}&nbsp;€ HT / mois
+                {listPrice}&nbsp;€ HT / mois / utilisateur
               </Button>
-              <TextLink href="/contact">Réseaux et grands cabinets</TextLink>
+              <TextLink href="/contact?sujet=tarifs">Réseaux et grands cabinets</TextLink>
             </div>
           }
         />
@@ -114,5 +113,32 @@ export default function AldatooPage() {
         </div>
       </Section>
     </>
+  );
+}
+
+function DemoActions() {
+  return (
+    <>
+      <Button href={demoLinks.aldatoo} arrow>
+        Demander une démo
+      </Button>
+      <Button href={aldatooAppUrl} variant="outline">
+        Accéder à aldatoo
+      </Button>
+    </>
+  );
+}
+
+function Callout({ title, text }: { title: string; text: string }) {
+  return (
+    <Panel className="reveal mt-16 flex flex-col gap-8 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p className="display text-3xl text-ink sm:text-4xl">{title}</p>
+        <p className="mt-3 text-[16px] text-muted">{text}</p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-3">
+        <DemoActions />
+      </div>
+    </Panel>
   );
 }

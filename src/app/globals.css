@@ -326,30 +326,6 @@ svg .pop {
   transform-origin: center;
 }
 
-/* Pass Ambassadeur : inclinaison pilotée par --rx / --ry, reflet par --px / --py */
-.pass {
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition: transform 700ms var(--ease-out-expo);
-  box-shadow:
-    0 40px 80px -30px rgb(8 21 40 / 0.65),
-    0 0 0 1px rgb(255 255 255 / 0.12) inset,
-    0 30px 90px -40px rgb(115 248 147 / 0.45);
-}
-.pass-sheen {
-  background:
-    radial-gradient(circle at var(--px, 30%) var(--py, 20%), rgb(255 255 255 / 0.22), transparent 45%),
-    conic-gradient(
-      from 200deg at var(--px, 30%) var(--py, 20%),
-      rgb(115 248 147 / 0.12),
-      rgb(96 165 250 / 0.12),
-      rgb(192 132 252 / 0.1),
-      rgb(115 248 147 / 0.12)
-    );
-  mix-blend-mode: soft-light;
-  pointer-events: none;
-}
-
 /* Filigrane du pied de page : le logo sert de masque, un dégradé l'efface vers le bas */
 .footer-watermark {
   opacity: 0.07;
@@ -530,15 +506,6 @@ svg .pop {
   from {
     opacity: 0;
     translate: -8px 0;
-  }
-}
-@keyframes pass-float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
   }
 }
 /* Encrage par la couleur (gris lisible → couleur finale du mot) : contraste toujours conforme */
@@ -726,11 +693,6 @@ svg .pop {
   .group:hover .arrow path,
   .group:focus-visible .arrow path {
     animation: arrow-loop 0.6s var(--ease-out-expo);
-  }
-
-  /* Pass Ambassadeur : lévitation lente au repos */
-  .pass-float {
-    animation: pass-float 7s ease-in-out infinite;
   }
 
   /* Écrans aldatoo : les barres se remplissent à chaque changement d'étape */

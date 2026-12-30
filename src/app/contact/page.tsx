@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const reasons = [
   { title: "Une démo d’aldatoo", text: "Un parcours guidé adapté à votre activité, en 30 minutes." },
-  { title: "L’accès anticipé Deep4Climate", text: "Soyez parmi les premiers à tester l’outil sur vos actifs." },
+  { title: "Une démo ou l’accès anticipé Deep4Climate", text: "Soyez parmi les premiers à tester l’outil sur vos actifs." },
   { title: "Un partenariat avec le Lab", text: "Investisseurs, institutionnels, chercheurs : co-développons." },
 ];
 

@@ -15,7 +15,7 @@ export function Logo({ variant = "wordmark", className = "" }: { variant?: "word
         className={`block bg-current ${
           full
             ? "aspect-[900/228] h-14 [mask:url(/brand/slowfintech.webp)_center/contain_no-repeat]"
-            : "aspect-[640/89] h-[26px] [mask:url(/brand/slowfintech-wordmark.webp)_center/contain_no-repeat]"
+            : "aspect-[640/96] h-7 [mask:url(/brand/slowfintech-wordmark.webp)_center/contain_no-repeat]"
         }`}
       />
       <span className="sr-only">Slowfintech</span>

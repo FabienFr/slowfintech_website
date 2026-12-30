@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "./Button";
+import { demoLinks } from "@/lib/site";
 import { delay } from "@/lib/style";
 
 type Audience = {
@@ -88,7 +89,7 @@ export function AudienceSwitch() {
               ))}
             </ul>
             <div className="fade-up mt-10" style={delay(400)}>
-              <Button href="/contact" arrow>
+              <Button href={demoLinks.aldatoo} arrow>
                 Voir une démo
               </Button>
             </div>
