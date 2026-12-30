@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClimateBanner } from "@/components/ClimateBanner";
 import { ClimateBoard } from "@/components/ClimateBoard";
 import { Button } from "@/components/Button";
 import { CapabilityDial } from "@/components/CapabilityDial";
@@ -37,7 +38,7 @@ export default function Deep4ClimatePage() {
         eyebrow="Deep4Climate by Slowfintech"
         title="Anticiper le monde"
         accent="à +3 °C."
-        lead="Deep4Climate transforme des données climatiques complexes en décisions claires, de la startup à la multinationale et aux institutionnels. Visualiser, comprendre, agir."
+        lead="Deep4Climate transforme des données climatiques complexes en décisions claires, de la startup à la multinationale et aux institutionnels."
         actions={
           <>
             <Button href={demoLinks.deep4climate} arrow>
@@ -48,6 +49,8 @@ export default function Deep4ClimatePage() {
       >
         <ClimateScenario kicker="Deep4Climate" />
       </PageHero>
+
+      <ClimateBanner />
 
       <Section>
         <SectionHeader
